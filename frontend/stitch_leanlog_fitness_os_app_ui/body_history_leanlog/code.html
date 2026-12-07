@@ -1,0 +1,221 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Body History — LeanLog</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#475569',
+        'on-surface-muted': '#64748B',
+        'border': '#E2E8F0',
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-tint': '#F0FDFA',
+        'on-primary-tint': '#0F766E',
+        'status-success': '#16A34A',
+        'status-success-bg': '#F0FDF4',
+        'on-status-success-bg': '#15803D',
+        'status-warning': '#D97706',
+        'status-warning-bg': '#FFFBEB',
+        'on-status-warning-bg': '#B45309',
+        'status-recovery': '#EA580C',
+        'status-recovery-bg': '#FFF7ED',
+        'on-status-recovery-bg': '#C2410C',
+        'status-neutral': '#64748B',
+        'status-neutral-bg': '#F1F5F9',
+        'on-status-neutral-bg': '#475569',
+        'info-bg': '#EFF6FF',
+        'on-info-bg': '#1D4ED8',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-sm': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col bg-background" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-20 bg-background border-b border-border px-page-margin py-3 flex items-center justify-between">
+      <div class="flex items-center gap-gutter-sm">
+        <button type="button" aria-label="Back" class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-border bg-surface text-on-surface hover:bg-surface-subtle">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_back</span>
+        </button>
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Body History</h1>
+      </div>
+      <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted tabular-nums">6 check-ins</span>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin py-gutter-lg pb-12 flex flex-col gap-gutter-md">
+
+      <!-- Start vs Current Comparison Summary Card -->
+      <section class="rounded-md border border-border bg-surface p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Start vs Current</h2>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">Aug 18 → Sep 6</span>
+        </header>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="rounded-sm bg-background border border-border p-gutter-md">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Weight (Measured)</span>
+            <p data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface tabular-nums mt-0.5">70.4 → 69.2 kg</p>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-status-success-bg tabular-nums">-1.2 kg</span>
+          </div>
+          <div class="rounded-sm bg-background border border-border p-gutter-md">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Waist (Measured)</span>
+            <p data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface tabular-nums mt-0.5">88.5 → 86.5 cm</p>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-status-success-bg tabular-nums">-2.0 cm</span>
+          </div>
+          <div class="rounded-sm bg-surface-subtle p-gutter-md">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle">~Body Fat (Scale)</span>
+            <p data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface tabular-nums mt-0.5">~19.2 → ~18.4%</p>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-subtle tabular-nums">~ -0.8%</span>
+          </div>
+          <div class="rounded-sm bg-surface-subtle p-gutter-md">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle">~Muscle / ~Visceral</span>
+            <p data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface tabular-nums mt-0.5">~41.2% • ~8</p>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-subtle tabular-nums">Visceral ~9 → ~8</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Horizontal-Scroll-Safe Check-in Table -->
+      <section class="rounded-md border border-border bg-surface overflow-hidden">
+        <header class="px-gutter-lg py-3 border-b border-border flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Check-in Log</h2>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">~ Scale estimates</span>
+        </header>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[440px]">
+            <thead>
+              <tr class="border-b border-border bg-surface-subtle text-on-surface-subtle font-label text-label-sm">
+                <th class="py-2.5 pl-gutter-lg pr-2 font-semibold">Date</th>
+                <th class="py-2.5 px-2 font-semibold text-right">Weight</th>
+                <th class="py-2.5 px-2 font-semibold text-right">Waist</th>
+                <th class="py-2.5 px-2 font-semibold text-right">~BF%</th>
+                <th class="py-2.5 px-2 font-semibold text-right">~Muscle</th>
+                <th class="py-2.5 pl-2 pr-gutter-lg font-semibold text-right">~Visceral</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-border font-body text-body-sm text-on-surface tabular-nums">
+              <tr>
+                <td class="py-3 pl-gutter-lg pr-2 font-medium">Sep 6</td>
+                <td class="py-3 px-2 text-right">69.2 kg</td>
+                <td class="py-3 px-2 text-right">86.5 cm</td>
+                <td class="py-3 px-2 text-right text-on-surface-muted">~18.4%</td>
+                <td class="py-3 px-2 text-right text-on-surface-muted">~41.2%</td>
+                <td class="py-3 pl-2 pr-gutter-lg text-right text-on-surface-muted">~8</td>
+              </tr>
+              <tr>
+                <td class="py-3 pl-gutter-lg pr-2 font-medium">Sep 2</td>
+                <td class="py-3 px-2 text-right">69.5 kg</td>
+                <td class="py-3 px-2 text-right">86.9 cm</td>
+                <td class="py-3 px-2 text-right text-on-surface-muted">~18.6%</td>
+                <td class="py-3 px-2 text-right text-on-surface-muted">~41.1%</td>
+                <td class="py-3 pl-2 pr-gutter-lg text-right text-on-surface-muted">~8</td>
+              </tr>
+              <tr>
+                <td class="py-3 pl-gutter-lg pr-2 font-medium">Aug 29</td>
+                <td class="py-3 px-2 text-right">69.8 kg</td>
+                <td class="py-3 px-2 text-right">87.4 cm</td>
+                <td class="py-3 px-2 text-right text-on-surface-muted">~18.8%</td>
+                <td class="py-3 px-2 text-right text-on-surface-muted">~41.0%</td>
+                <td class="py-3 pl-2 pr-gutter-lg text-right text-on-surface-muted">~9</td>
+              </tr>
+              <tr>
+                <td class="py-3 pl-gutter-lg pr-2 font-medium">Aug 25</td>
+                <td class="py-3 px-2 text-right">70.0 kg</td>
+                <td class="py-3 px-2 text-right">88.0 cm</td>
+                <td class="py-3 px-2 text-right text-on-surface-muted">~19.0%</td>
+                <td class="py-3 px-2 text-right text-on-surface-muted">~40.9%</td>
+                <td class="py-3 pl-2 pr-gutter-lg text-right text-on-surface-muted">~9</td>
+              </tr>
+              <tr>
+                <td class="py-3 pl-gutter-lg pr-2 font-medium">Aug 21</td>
+                <td class="py-3 px-2 text-right">70.2 kg</td>
+                <td class="py-3 px-2 text-right">88.2 cm</td>
+                <td class="py-3 px-2 text-right text-on-surface-muted">~19.1%</td>
+                <td class="py-3 px-2 text-right text-on-surface-muted">~40.8%</td>
+                <td class="py-3 pl-2 pr-gutter-lg text-right text-on-surface-muted">~9</td>
+              </tr>
+              <tr>
+                <td class="py-3 pl-gutter-lg pr-2 font-medium">Aug 18</td>
+                <td class="py-3 px-2 text-right">70.4 kg</td>
+                <td class="py-3 px-2 text-right">88.5 cm</td>
+                <td class="py-3 px-2 text-right text-on-surface-muted">~19.2%</td>
+                <td class="py-3 px-2 text-right text-on-surface-muted">~40.8%</td>
+                <td class="py-3 pl-2 pr-gutter-lg text-right text-on-surface-muted">~9</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+
+</body></html>

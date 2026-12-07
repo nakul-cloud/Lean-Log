@@ -1,0 +1,70 @@
+# ==============================================================================
+# LeanLog Frontend (Expo / React Native / Android) .gitignore
+# ==============================================================================
+
+# Dependencies
+node_modules/
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Expo & Metro
+.expo/
+.expo-shared/
+dist/
+web-build/
+expo-env.d.ts
+.metro-health-check*
+*.hbc
+
+# Native Generated Folders & Binaries
+/android
+/ios
+*.apk
+*.aab
+*.ipa
+.kotlin/
+.gradle/
+.cxx/
+*.orig.*
+*.jks
+*.keystore
+*.p8
+*.p12
+*.key
+*.pem
+*.mobileprovision
+credentials.json
+
+# TypeScript & Testing
+*.tsbuildinfo
+coverage/
+.nyc_output/
+
+# Local Databases & Personal Backups
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+leanlog-backup-*.json
+*.leanlog.json
+
+# Debug Logs & Temp
+*.log
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+pnpm-debug.*
+tmp/
+temp/
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/

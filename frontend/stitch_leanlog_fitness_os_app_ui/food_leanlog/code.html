@@ -1,0 +1,376 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food — LeanLog</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#475569',
+        'on-surface-muted': '#64748B',
+        'border': '#E2E8F0',
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-tint': '#F0FDFA',
+        'on-primary-tint': '#0F766E',
+        'status-success': '#16A34A',
+        'status-success-bg': '#F0FDF4',
+        'on-status-success-bg': '#15803D',
+        'status-warning': '#D97706',
+        'status-warning-bg': '#FFFBEB',
+        'on-status-warning-bg': '#B45309',
+        'status-recovery': '#EA580C',
+        'status-recovery-bg': '#FFF7ED',
+        'on-status-recovery-bg': '#C2410C',
+        'status-neutral': '#64748B',
+        'status-neutral-bg': '#F1F5F9',
+        'on-status-neutral-bg': '#475569',
+        'info-bg': '#EFF6FF',
+        'on-info-bg': '#1D4ED8',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-sm': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col bg-background" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top App Bar -->
+    <header class="sticky top-0 z-20 bg-background border-b border-border px-page-margin py-3 flex items-center justify-between">
+      <div class="flex items-center gap-gutter-sm">
+        <button type="button" aria-label="Previous day" class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-border bg-surface text-on-surface-muted hover:text-on-surface">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_left</span>
+        </button>
+        <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">Today, Sep 6</span>
+        <button type="button" aria-label="Next day" class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-border bg-surface text-on-surface-muted hover:text-on-surface">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+        </button>
+      </div>
+      <a href="#saved-foods" class="inline-flex items-center gap-1 rounded border border-border bg-surface px-2.5 py-1.5 text-on-surface font-label text-label-md hover:bg-surface-subtle">
+        <span data-design-text-token="label-md">Saved Foods</span>
+      </a>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin py-gutter-lg pb-24 flex flex-col gap-gutter-md">
+
+      <!-- Sticky Summary Header Card -->
+      <section aria-label="Daily macro summary" class="rounded-md border border-border bg-surface p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-1.5">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface tabular-nums">Calories: 1,300 / 1,800 kcal</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">500 left</span>
+          </div>
+          <div class="h-2 w-full rounded-full bg-surface-subtle overflow-hidden">
+            <div class="h-full rounded-full bg-primary w-3/4"></div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface tabular-nums">Protein: 90 / 115 g</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">25 g left</span>
+          </div>
+          <div class="h-2 w-full rounded-full bg-surface-subtle overflow-hidden">
+            <div class="h-full rounded-full bg-primary w-4/5"></div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-xs pt-0.5">
+          <span data-design-text-token="label-md" class="rounded-full bg-surface-subtle px-2.5 py-1 text-on-surface-subtle font-label text-label-md tabular-nums">Carbs 142g</span>
+          <span data-design-text-token="label-md" class="rounded-full bg-surface-subtle px-2.5 py-1 text-on-surface-subtle font-label text-label-md tabular-nums">Fat 38g</span>
+          <span data-design-text-token="label-md" class="rounded-full bg-surface-subtle px-2.5 py-1 text-on-surface-subtle font-label text-label-md tabular-nums">Fiber 24g</span>
+        </div>
+      </section>
+
+      <!-- Quick Action Strip -->
+      <section aria-label="Quick food actions" class="flex items-center gap-gutter-sm">
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="flex-1 inline-flex items-center justify-center rounded bg-primary px-2.5 py-2.5 text-on-primary font-label text-label-sm transition-colors duration-state-change hover:opacity-95">
+          <span data-design-text-token="label-sm">+ Add Food</span>
+        </button>
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="flex-1 inline-flex items-center justify-center rounded border border-border bg-surface px-2.5 py-2.5 text-on-surface font-label text-label-sm transition-colors duration-state-change hover:bg-surface-subtle">
+          <span data-design-text-token="label-sm">Saved Meals</span>
+        </button>
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center rounded border border-border bg-surface px-3 py-2.5 text-on-surface font-label text-label-sm transition-colors duration-state-change hover:bg-surface-subtle shrink-0">
+          <span data-design-text-token="label-sm">Repeat Yesterday</span>
+        </button>
+      </section>
+
+      <!-- 4 Collapsible Meal Slot Cards -->
+      <section aria-label="Meals" class="flex flex-col gap-gutter-md">
+
+        <!-- Breakfast (Expanded) -->
+        <article class="rounded-md border border-border bg-surface overflow-hidden">
+          <button type="button" onclick="toggleMeal(&#39;meal-breakfast&#39;, &#39;icon-breakfast&#39;)" class="w-full px-gutter-lg py-3.5 flex items-center justify-between text-left hover:bg-surface-subtle transition-colors duration-state-change">
+            <div class="flex flex-col gap-0.5">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Breakfast</h2>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">600 kcal • 36g protein</span>
+            </div>
+            <span id="icon-breakfast" class="material-symbols-outlined text-headline-md text-on-surface-muted" aria-hidden="true">expand_less</span>
+          </button>
+
+          <div id="meal-breakfast" class="border-t border-border px-gutter-lg py-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm py-1.5 border-b border-border">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span class="material-symbols-outlined text-title-md text-on-surface-muted shrink-0" aria-hidden="true">drag_indicator</span>
+                <div class="min-w-0">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Morning Shake</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">1 serving</p>
+                </div>
+              </div>
+              <div class="text-right shrink-0">
+                <p data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface tabular-nums">206 kcal</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">24g P</p>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-gutter-sm py-1.5 border-b border-border">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span class="material-symbols-outlined text-title-md text-on-surface-muted shrink-0" aria-hidden="true">drag_indicator</span>
+                <div class="min-w-0">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Oats</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">60g</p>
+                </div>
+              </div>
+              <div class="text-right shrink-0">
+                <p data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface tabular-nums">230 kcal</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">8g P</p>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-gutter-sm py-1.5">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span class="material-symbols-outlined text-title-md text-on-surface-muted shrink-0" aria-hidden="true">drag_indicator</span>
+                <div class="min-w-0">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Skim Milk</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">200 ml</p>
+                </div>
+              </div>
+              <div class="text-right shrink-0">
+                <p data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface tabular-nums">164 kcal</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">4g P</p>
+              </div>
+            </div>
+
+            <button type="button" class="mt-1 inline-flex items-center justify-center gap-1 rounded border border-border bg-background py-2 text-primary font-label text-label-md hover:bg-surface-subtle">
+              <span data-design-text-token="label-md">+ Add to Breakfast</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Lunch (Expanded with separate cooking oil tracking) -->
+        <article class="rounded-md border border-border bg-surface overflow-hidden">
+          <button type="button" onclick="toggleMeal(&#39;meal-lunch&#39;, &#39;icon-lunch&#39;)" class="w-full px-gutter-lg py-3.5 flex items-center justify-between text-left hover:bg-surface-subtle transition-colors duration-state-change">
+            <div class="flex flex-col gap-0.5">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Lunch</h2>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">520 kcal • 39g protein</span>
+            </div>
+            <span id="icon-lunch" class="material-symbols-outlined text-headline-md text-on-surface-muted" aria-hidden="true">expand_less</span>
+          </button>
+
+          <div id="meal-lunch" class="border-t border-border px-gutter-lg py-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm py-1.5 border-b border-border">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span class="material-symbols-outlined text-title-md text-on-surface-muted shrink-0" aria-hidden="true">drag_indicator</span>
+                <div class="min-w-0">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Soy chunks</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">50g dry</p>
+                </div>
+              </div>
+              <div class="text-right shrink-0">
+                <p data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface tabular-nums">172 kcal</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">26g P</p>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-gutter-sm py-1.5 border-b border-border">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span class="material-symbols-outlined text-title-md text-on-surface-muted shrink-0" aria-hidden="true">drag_indicator</span>
+                <div class="min-w-0">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Phulka</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">2 pcs</p>
+                </div>
+              </div>
+              <div class="text-right shrink-0">
+                <p data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface tabular-nums">210 kcal</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">7g P</p>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-gutter-sm py-1.5 border-b border-border">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span class="material-symbols-outlined text-title-md text-on-surface-muted shrink-0" aria-hidden="true">drag_indicator</span>
+                <div class="min-w-0">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Low-fat curd</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">150g</p>
+                </div>
+              </div>
+              <div class="text-right shrink-0">
+                <p data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface tabular-nums">93 kcal</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">6g P</p>
+              </div>
+            </div>
+
+            <!-- Separate Cooking Oil Tracking Row -->
+            <div class="flex items-center justify-between gap-gutter-sm py-1.5 rounded-sm bg-primary-tint px-2">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span class="material-symbols-outlined text-title-md text-on-primary-tint shrink-0" aria-hidden="true">water_drop</span>
+                <div class="min-w-0">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Cooking oil</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary-tint tabular-nums">1 tsp — 45 kcal (tracked separately)</p>
+                </div>
+              </div>
+              <div class="text-right shrink-0">
+                <p data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface tabular-nums">45 kcal</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">0g P</p>
+              </div>
+            </div>
+
+            <button type="button" class="mt-1 inline-flex items-center justify-center gap-1 rounded border border-border bg-background py-2 text-primary font-label text-label-md hover:bg-surface-subtle">
+              <span data-design-text-token="label-md">+ Add to Lunch</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Snack (Collapsed) -->
+        <article class="rounded-md border border-border bg-surface overflow-hidden">
+          <button type="button" onclick="toggleMeal(&#39;meal-snack&#39;, &#39;icon-snack&#39;)" class="w-full px-gutter-lg py-3.5 flex items-center justify-between text-left hover:bg-surface-subtle transition-colors duration-state-change">
+            <div class="flex flex-col gap-0.5">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Snack</h2>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">180 kcal • 15g protein</span>
+            </div>
+            <span id="icon-snack" class="material-symbols-outlined text-headline-md text-on-surface-muted" aria-hidden="true">expand_more</span>
+          </button>
+          <div id="meal-snack" class="hidden border-t border-border px-gutter-lg py-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm py-1.5">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span class="material-symbols-outlined text-title-md text-on-surface-muted shrink-0" aria-hidden="true">drag_indicator</span>
+                <div class="min-w-0">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Roasted Chana &amp; Whey</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">1 portion</p>
+                </div>
+              </div>
+              <div class="text-right shrink-0">
+                <p data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface tabular-nums">180 kcal</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">15g P</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Dinner (Empty state) -->
+        <article class="rounded-md border border-border bg-surface overflow-hidden">
+          <button type="button" class="w-full px-gutter-lg py-3.5 flex items-center justify-between text-left hover:bg-surface-subtle transition-colors duration-state-change">
+            <div class="flex flex-col gap-0.5">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Dinner</h2>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">0 kcal — Tap + Add</span>
+            </div>
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-primary-tint text-on-primary-tint">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            </span>
+          </button>
+        </article>
+
+      </section>
+
+    </main>
+
+    <!-- Fixed 5-Tab Bottom Navigation Bar -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 z-30 border-t border-border bg-surface">
+      <div class="max-w-md mx-auto grid grid-cols-5">
+        <a href="../today/Today.html" class="flex flex-col items-center justify-center gap-1 py-2.5 text-on-surface-muted hover:text-on-surface font-label text-label-sm">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">today</span>
+          <span data-design-text-token="label-sm">Today</span>
+        </a>
+        <a href="../food/Food.html" aria-current="page" class="flex flex-col items-center justify-center gap-1 py-2.5 text-primary font-label text-label-sm">
+          <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">restaurant</span>
+          <span data-design-text-token="label-sm">Food</span>
+        </a>
+        <a href="../train/Train.html" class="flex flex-col items-center justify-center gap-1 py-2.5 text-on-surface-muted hover:text-on-surface font-label text-label-sm">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">fitness_center</span>
+          <span data-design-text-token="label-sm">Train</span>
+        </a>
+        <a href="../progress/Progress.html" class="flex flex-col items-center justify-center gap-1 py-2.5 text-on-surface-muted hover:text-on-surface font-label text-label-sm">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">monitoring</span>
+          <span data-design-text-token="label-sm">Progress</span>
+        </a>
+        <a href="../plan/Plan.html" class="flex flex-col items-center justify-center gap-1 py-2.5 text-on-surface-muted hover:text-on-surface font-label text-label-sm">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">assignment</span>
+          <span data-design-text-token="label-sm">Plan</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+  <script>
+    function toggleMeal(panelId, iconId) {
+      var panel = document.getElementById(panelId);
+      var icon = document.getElementById(iconId);
+      if (!panel || !icon) return;
+      var isHidden = panel.classList.toggle('hidden');
+      icon.textContent = isHidden ? 'expand_more' : 'expand_less';
+    }
+  </script>
+
+
+</body></html>

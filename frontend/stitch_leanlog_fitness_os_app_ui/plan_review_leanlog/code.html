@@ -1,0 +1,238 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plan &amp; Review — LeanLog</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#475569',
+        'on-surface-muted': '#64748B',
+        'border': '#E2E8F0',
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-tint': '#F0FDFA',
+        'on-primary-tint': '#0F766E',
+        'status-success': '#16A34A',
+        'status-success-bg': '#F0FDF4',
+        'on-status-success-bg': '#15803D',
+        'status-warning': '#D97706',
+        'status-warning-bg': '#FFFBEB',
+        'on-status-warning-bg': '#B45309',
+        'status-recovery': '#EA580C',
+        'status-recovery-bg': '#FFF7ED',
+        'on-status-recovery-bg': '#C2410C',
+        'status-neutral': '#64748B',
+        'status-neutral-bg': '#F1F5F9',
+        'on-status-neutral-bg': '#475569',
+        'info-bg': '#EFF6FF',
+        'on-info-bg': '#1D4ED8',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-sm': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col bg-background" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top App Bar -->
+    <header class="sticky top-0 z-20 bg-background border-b border-border px-page-margin py-3 flex items-center justify-between">
+      <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Plan &amp; Review</h1>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin py-gutter-lg pb-24 flex flex-col gap-gutter-md">
+
+      <!-- Current Targets Card -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="rounded-md border border-border bg-surface p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Current Targets</h2>
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center rounded border border-border bg-surface px-3 py-1.5 text-on-surface font-label text-label-md hover:bg-surface-subtle">
+            <span data-design-text-token="label-md">Edit Targets</span>
+          </button>
+        </header>
+
+        <dl class="divide-y divide-border">
+          <div class="py-2.5 first:pt-0 flex items-baseline justify-between gap-gutter-sm">
+            <dt data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted shrink-0">Goal</dt>
+            <dd data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-right font-medium">Fat loss + muscle retention / recomposition</dd>
+          </div>
+          <div class="py-2.5 flex items-baseline justify-between gap-gutter-sm">
+            <dt data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Calories</dt>
+            <dd data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface tabular-nums text-right">1,650 – 1,850 kcal</dd>
+          </div>
+          <div class="py-2.5 flex items-baseline justify-between gap-gutter-sm">
+            <dt data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Protein</dt>
+            <dd data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface tabular-nums text-right">110 – 120 g</dd>
+          </div>
+          <div class="py-2.5 flex items-baseline justify-between gap-gutter-sm">
+            <dt data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Steps</dt>
+            <dd data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface tabular-nums text-right">8,000 / day</dd>
+          </div>
+          <div class="py-2.5 flex items-baseline justify-between gap-gutter-sm">
+            <dt data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Sleep</dt>
+            <dd data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface tabular-nums text-right">7 – 9 h</dd>
+          </div>
+          <div class="py-2.5 last:pb-0 flex items-baseline justify-between gap-gutter-sm">
+            <dt data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Training</dt>
+            <dd data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface tabular-nums text-right">5 – 6 sessions / week</dd>
+          </div>
+        </dl>
+
+        <div class="rounded-sm bg-surface-subtle px-3 py-2">
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-subtle tabular-nums">
+            Observed maintenance estimate: ~2,250 kcal (based on trend)
+          </p>
+        </div>
+      </article>
+
+      <!-- Primary Review Card -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-md border border-border bg-surface p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">14-Day Progress Review</h2>
+          </div>
+          <div class="flex items-center">
+            <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 rounded-full bg-status-success-bg px-2.5 py-1 text-on-status-success-bg font-label text-label-sm tabular-nums">
+              <span class="h-2 w-2 rounded-full bg-status-success" aria-hidden="true"></span>
+              <span data-design-text-token="label-sm">KEEP PLAN • Sep 6</span>
+            </span>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+            Evaluates 14-day weight trend, waist delta, strength progression, and adherence before suggesting any target change.
+          </p>
+        </header>
+
+        <footer class="flex flex-col gap-gutter-sm">
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center rounded bg-primary px-4 py-3 text-on-primary font-label text-label-lg transition-colors duration-state-change hover:opacity-95">
+            <span data-design-text-token="label-lg">Run 14-Day Review</span>
+          </button>
+          <a href="#last-review" class="text-center font-label text-label-md text-primary hover:underline py-1">
+            <span data-design-text-token="label-md">View Full Last Review</span>
+          </a>
+        </footer>
+      </article>
+
+      <!-- Decision Log Preview Card -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="rounded-md border border-border bg-surface p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Decision Log</h2>
+          <a href="#decision-log" class="font-label text-label-md text-primary hover:underline">
+            <span data-design-text-token="label-md">View All</span>
+          </a>
+        </header>
+
+        <ul class="divide-y divide-border">
+          <li class="py-2.5 first:pt-0 last:pb-0 flex flex-col gap-1">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface tabular-nums">Sep 1 • Kept 1,800 kcal</span>
+              <span class="rounded-full bg-status-success-bg px-2 py-0.5 text-on-status-success-bg font-label text-label-sm">KEEP PLAN</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">
+              Waist down 0.6 cm, strength up • Review after 14 days
+            </p>
+          </li>
+          <li class="py-2.5 first:pt-0 last:pb-0 flex flex-col gap-1">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface tabular-nums">Aug 18 • Set 1,800 kcal target</span>
+              <span class="rounded-full bg-status-neutral-bg px-2 py-0.5 text-on-status-neutral-bg font-label text-label-sm">BASELINE</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">
+              Initial recomposition phase • Review after 14 days
+            </p>
+          </li>
+        </ul>
+      </article>
+
+    </main>
+
+    <!-- Fixed 5-Tab Bottom Navigation Bar -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 z-30 border-t border-border bg-surface">
+      <div class="max-w-md mx-auto grid grid-cols-5">
+        <a href="../today/Today.html" class="flex flex-col items-center justify-center gap-1 py-2.5 text-on-surface-muted hover:text-on-surface font-label text-label-sm">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">today</span>
+          <span data-design-text-token="label-sm">Today</span>
+        </a>
+        <a href="../food/Food.html" class="flex flex-col items-center justify-center gap-1 py-2.5 text-on-surface-muted hover:text-on-surface font-label text-label-sm">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">restaurant</span>
+          <span data-design-text-token="label-sm">Food</span>
+        </a>
+        <a href="../train/Train.html" class="flex flex-col items-center justify-center gap-1 py-2.5 text-on-surface-muted hover:text-on-surface font-label text-label-sm">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">fitness_center</span>
+          <span data-design-text-token="label-sm">Train</span>
+        </a>
+        <a href="../progress/Progress.html" class="flex flex-col items-center justify-center gap-1 py-2.5 text-on-surface-muted hover:text-on-surface font-label text-label-sm">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">monitoring</span>
+          <span data-design-text-token="label-sm">Progress</span>
+        </a>
+        <a href="../plan/Plan.html" aria-current="page" class="flex flex-col items-center justify-center gap-1 py-2.5 text-primary font-label text-label-sm">
+          <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">assignment</span>
+          <span data-design-text-token="label-sm">Plan</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+
+</body></html>

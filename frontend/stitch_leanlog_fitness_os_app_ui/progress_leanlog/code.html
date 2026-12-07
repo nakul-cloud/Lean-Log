@@ -1,0 +1,298 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Progress — LeanLog</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#475569',
+        'on-surface-muted': '#64748B',
+        'border': '#E2E8F0',
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-tint': '#F0FDFA',
+        'on-primary-tint': '#0F766E',
+        'status-success': '#16A34A',
+        'status-success-bg': '#F0FDF4',
+        'on-status-success-bg': '#15803D',
+        'status-warning': '#D97706',
+        'status-warning-bg': '#FFFBEB',
+        'on-status-warning-bg': '#B45309',
+        'status-recovery': '#EA580C',
+        'status-recovery-bg': '#FFF7ED',
+        'on-status-recovery-bg': '#C2410C',
+        'status-neutral': '#64748B',
+        'status-neutral-bg': '#F1F5F9',
+        'on-status-neutral-bg': '#475569',
+        'info-bg': '#EFF6FF',
+        'on-info-bg': '#1D4ED8',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-sm': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col bg-background" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top App Bar -->
+    <header class="sticky top-0 z-20 bg-background border-b border-border px-page-margin py-3 flex items-center justify-between">
+      <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Progress</h1>
+      <div role="tablist" aria-label="Date range" class="inline-flex items-center rounded bg-surface-subtle p-1 gap-1">
+        <button role="tab" aria-selected="true" type="button" class="rounded-sm bg-surface px-2.5 py-1 text-on-surface font-label text-label-md border border-border tabular-nums">14D</button>
+        <button role="tab" aria-selected="false" type="button" class="rounded-sm px-2.5 py-1 text-on-surface-subtle font-label text-label-md hover:text-on-surface tabular-nums">30D</button>
+        <button role="tab" aria-selected="false" type="button" class="rounded-sm px-2.5 py-1 text-on-surface-subtle font-label text-label-md hover:text-on-surface tabular-nums">90D</button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin py-gutter-lg pb-24 flex flex-col gap-gutter-md">
+
+      <!-- 3 Quick-Navigation Tiles -->
+      <section aria-label="Body tracking tools" class="grid grid-cols-3 gap-gutter-sm items-stretch">
+        <a data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" href="#body-checkin" class="h-full rounded-md border border-border bg-surface p-gutter-md flex flex-col justify-between gap-gutter-sm hover:bg-surface-subtle transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">monitor_weight</span>
+          <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Body Check-in</span>
+        </a>
+        <a data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" href="#body-history" class="h-full rounded-md border border-border bg-surface p-gutter-md flex flex-col justify-between gap-gutter-sm hover:bg-surface-subtle transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">history</span>
+          <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Body History</span>
+        </a>
+        <a data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" href="#progress-photos" class="h-full rounded-md border border-border bg-surface p-gutter-md flex flex-col justify-between gap-gutter-sm hover:bg-surface-subtle transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">photo_library</span>
+          <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Progress Photos</span>
+        </a>
+      </section>
+
+      <!-- Top Summary Metrics Grid (2x2) -->
+      <section aria-label="14-day summary metrics" class="grid grid-cols-2 gap-gutter-md items-stretch">
+        <article class="h-full rounded-md border border-border bg-surface p-gutter-lg flex flex-col justify-between gap-1">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Weight (7d avg)</span>
+          <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">70.0 → 69.2 kg</p>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-status-success-bg tabular-nums">-0.4 kg/wk</span>
+        </article>
+
+        <article class="h-full rounded-md border border-border bg-surface p-gutter-lg flex flex-col justify-between gap-1">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Waist (Measured)</span>
+          <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">88.0 → 86.5 cm</p>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-status-success-bg tabular-nums">-1.5 cm</span>
+        </article>
+
+        <article class="h-full rounded-md border border-border bg-surface p-gutter-lg flex flex-col justify-between gap-1">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Strength Trend</span>
+          <p data-design-text-token="title-md" class="font-title text-title-md text-on-status-success-bg">Improving ↑</p>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Top lifts progressing</span>
+        </article>
+
+        <article class="h-full rounded-md border border-border bg-surface p-gutter-lg flex flex-col justify-between gap-1">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">7-Day Adherence</span>
+          <p data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface tabular-nums">Cal 92% • Pro 93%</p>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">Train 100%</span>
+        </article>
+      </section>
+
+      <!-- Chart 1 — Primary Weight Trend Card -->
+      <article class="rounded-md border border-border bg-surface p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <div>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Weight Trend</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Daily dots + 7-day moving average</p>
+          </div>
+          <span class="rounded-full bg-status-success-bg px-2.5 py-1 text-on-status-success-bg font-label text-label-sm tabular-nums shrink-0">Good data: 12/14 days</span>
+        </header>
+
+        <div class="w-full">
+          <svg viewBox="0 0 320 120" class="w-full h-32 overflow-visible" role="img" aria-label="Weight trend chart showing 7-day moving average declining from 70.0 kg to 69.2 kg">
+            <!-- Horizontal grid lines -->
+            <line x1="28" y1="20" x2="312" y2="20" stroke="currentColor" stroke-width="1" class="text-border"></line>
+            <line x1="28" y1="55" x2="312" y2="55" stroke="currentColor" stroke-width="1" class="text-border"></line>
+            <line x1="28" y1="90" x2="312" y2="90" stroke="currentColor" stroke-width="1" class="text-border"></line>
+            <!-- Y-axis labels -->
+            <text x="0" y="24" font-size="10" fill="currentColor" class="text-on-surface-muted">70.5</text>
+            <text x="0" y="59" font-size="10" fill="currentColor" class="text-on-surface-muted">69.8</text>
+            <text x="0" y="94" font-size="10" fill="currentColor" class="text-on-surface-muted">69.0</text>
+            <!-- Daily scale dots -->
+            <circle cx="38" cy="26" r="2.5" fill="currentColor" class="text-on-surface-muted"></circle>
+            <circle cx="62" cy="34" r="2.5" fill="currentColor" class="text-on-surface-muted"></circle>
+            <circle cx="86" cy="28" r="2.5" fill="currentColor" class="text-on-surface-muted"></circle>
+            <circle cx="110" cy="44" r="2.5" fill="currentColor" class="text-on-surface-muted"></circle>
+            <circle cx="134" cy="48" r="2.5" fill="currentColor" class="text-on-surface-muted"></circle>
+            <circle cx="158" cy="42" r="2.5" fill="currentColor" class="text-on-surface-muted"></circle>
+            <circle cx="182" cy="56" r="2.5" fill="currentColor" class="text-on-surface-muted"></circle>
+            <circle cx="206" cy="60" r="2.5" fill="currentColor" class="text-on-surface-muted"></circle>
+            <circle cx="230" cy="68" r="2.5" fill="currentColor" class="text-on-surface-muted"></circle>
+            <circle cx="254" cy="64" r="2.5" fill="currentColor" class="text-on-surface-muted"></circle>
+            <circle cx="278" cy="76" r="2.5" fill="currentColor" class="text-on-surface-muted"></circle>
+            <circle cx="302" cy="82" r="2.5" fill="currentColor" class="text-on-surface-muted"></circle>
+            <!-- 7-day moving average solid line -->
+            <path d="M 38 30 L 86 35 L 134 44 L 182 52 L 230 62 L 278 72 L 302 78" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-primary"></path>
+          </svg>
+          <div class="flex justify-between text-on-surface-muted font-body text-body-sm pl-7 pt-1 tabular-nums">
+            <span>Aug 24</span>
+            <span>Aug 31</span>
+            <span>Sep 6</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Chart 2 — Waist Trend Card -->
+      <article class="rounded-md border border-border bg-surface p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between">
+          <div>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Waist Trend</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Weekly measured circumference</p>
+          </div>
+          <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-status-success-bg tabular-nums">-1.5 cm</span>
+        </header>
+
+        <div class="w-full">
+          <svg viewBox="0 0 320 96" class="w-full h-24 overflow-visible" role="img" aria-label="Waist trend chart decreasing from 88.0 cm to 86.5 cm">
+            <line x1="28" y1="16" x2="312" y2="16" stroke="currentColor" stroke-width="1" class="text-border"></line>
+            <line x1="28" y1="48" x2="312" y2="48" stroke="currentColor" stroke-width="1" class="text-border"></line>
+            <line x1="28" y1="80" x2="312" y2="80" stroke="currentColor" stroke-width="1" class="text-border"></line>
+            <text x="0" y="20" font-size="10" fill="currentColor" class="text-on-surface-muted">88.5</text>
+            <text x="0" y="52" font-size="10" fill="currentColor" class="text-on-surface-muted">87.5</text>
+            <text x="0" y="84" font-size="10" fill="currentColor" class="text-on-surface-muted">86.5</text>
+            <path d="M 48 24 L 136 42 L 224 60 L 302 78" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-primary"></path>
+            <circle cx="48" cy="24" r="4" fill="currentColor" class="text-primary"></circle>
+            <circle cx="136" cy="42" r="4" fill="currentColor" class="text-primary"></circle>
+            <circle cx="224" cy="60" r="4" fill="currentColor" class="text-primary"></circle>
+            <circle cx="302" cy="78" r="4" fill="currentColor" class="text-primary"></circle>
+          </svg>
+          <div class="flex justify-between text-on-surface-muted font-body text-body-sm pl-7 pt-1 tabular-nums">
+            <span>Wk 1 (88.0)</span>
+            <span>Wk 2 (87.4)</span>
+            <span>Wk 3 (86.9)</span>
+            <span>Wk 4 (86.5)</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Chart 3 — Strength Trend Card -->
+      <article class="rounded-md border border-border bg-surface p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <div>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Strength Trend</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Total reps / working load</p>
+          </div>
+          <button type="button" class="inline-flex items-center gap-1 rounded border border-border bg-background px-2.5 py-1.5 text-on-surface font-label text-label-md">
+            <span>Bench Press</span>
+            <span class="material-symbols-outlined text-title-sm text-on-surface-muted" aria-hidden="true">expand_more</span>
+          </button>
+        </header>
+
+        <div class="w-full">
+          <svg viewBox="0 0 320 96" class="w-full h-24 overflow-visible" role="img" aria-label="Bench Press working load and total reps trending upward">
+            <line x1="28" y1="16" x2="312" y2="16" stroke="currentColor" stroke-width="1" class="text-border"></line>
+            <line x1="28" y1="48" x2="312" y2="48" stroke="currentColor" stroke-width="1" class="text-border"></line>
+            <line x1="28" y1="80" x2="312" y2="80" stroke="currentColor" stroke-width="1" class="text-border"></line>
+            <text x="0" y="20" font-size="10" fill="currentColor" class="text-on-surface-muted">70kg</text>
+            <text x="0" y="52" font-size="10" fill="currentColor" class="text-on-surface-muted">67.5</text>
+            <text x="0" y="84" font-size="10" fill="currentColor" class="text-on-surface-muted">65kg</text>
+            <path d="M 48 74 L 112 64 L 176 52 L 240 36 L 302 22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-status-success"></path>
+            <circle cx="48" cy="74" r="3.5" fill="currentColor" class="text-status-success"></circle>
+            <circle cx="112" cy="64" r="3.5" fill="currentColor" class="text-status-success"></circle>
+            <circle cx="176" cy="52" r="3.5" fill="currentColor" class="text-status-success"></circle>
+            <circle cx="240" cy="36" r="3.5" fill="currentColor" class="text-status-success"></circle>
+            <circle cx="302" cy="22" r="3.5" fill="currentColor" class="text-status-success"></circle>
+          </svg>
+          <div class="flex justify-between text-on-surface-muted font-body text-body-sm pl-7 pt-1 tabular-nums">
+            <span>65kg × 24</span>
+            <span>67.5kg × 22</span>
+            <span>70kg × 24</span>
+          </div>
+        </div>
+      </article>
+
+    </main>
+
+    <!-- Fixed 5-Tab Bottom Navigation Bar -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 z-30 border-t border-border bg-surface">
+      <div class="max-w-md mx-auto grid grid-cols-5">
+        <a href="../today/Today.html" class="flex flex-col items-center justify-center gap-1 py-2.5 text-on-surface-muted hover:text-on-surface font-label text-label-sm">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">today</span>
+          <span data-design-text-token="label-sm">Today</span>
+        </a>
+        <a href="../food/Food.html" class="flex flex-col items-center justify-center gap-1 py-2.5 text-on-surface-muted hover:text-on-surface font-label text-label-sm">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">restaurant</span>
+          <span data-design-text-token="label-sm">Food</span>
+        </a>
+        <a href="../train/Train.html" class="flex flex-col items-center justify-center gap-1 py-2.5 text-on-surface-muted hover:text-on-surface font-label text-label-sm">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">fitness_center</span>
+          <span data-design-text-token="label-sm">Train</span>
+        </a>
+        <a href="../progress/Progress.html" aria-current="page" class="flex flex-col items-center justify-center gap-1 py-2.5 text-primary font-label text-label-sm">
+          <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">monitoring</span>
+          <span data-design-text-token="label-sm">Progress</span>
+        </a>
+        <a href="../plan/Plan.html" class="flex flex-col items-center justify-center gap-1 py-2.5 text-on-surface-muted hover:text-on-surface font-label text-label-sm">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">assignment</span>
+          <span data-design-text-token="label-sm">Plan</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+
+</body></html>

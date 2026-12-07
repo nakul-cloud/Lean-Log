@@ -1,0 +1,216 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Onboarding (Step 2 of 5) — LeanLog</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#475569',
+        'on-surface-muted': '#64748B',
+        'border': '#E2E8F0',
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-tint': '#F0FDFA',
+        'on-primary-tint': '#0F766E',
+        'status-success': '#16A34A',
+        'status-success-bg': '#F0FDF4',
+        'on-status-success-bg': '#15803D',
+        'status-warning': '#D97706',
+        'status-warning-bg': '#FFFBEB',
+        'on-status-warning-bg': '#B45309',
+        'status-recovery': '#EA580C',
+        'status-recovery-bg': '#FFF7ED',
+        'on-status-recovery-bg': '#C2410C',
+        'status-neutral': '#64748B',
+        'status-neutral-bg': '#F1F5F9',
+        'on-status-neutral-bg': '#475569',
+        'info-bg': '#EFF6FF',
+        'on-info-bg': '#1D4ED8',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-sm': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col bg-background" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Onboarding Progress Header -->
+    <header class="bg-background border-b border-border px-page-margin py-4 flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between">
+        <span data-design-text-token="title-sm" class="font-title text-title-sm tracking-wider uppercase text-primary">LEANLOG</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted tabular-nums">Step 2 of 5</span>
+      </div>
+      <!-- 5-Step Segmented Progress Bar -->
+      <div class="grid grid-cols-5 gap-gutter-xs" role="progressbar" aria-valuenow="2" aria-valuemin="1" aria-valuemax="5" aria-label="Onboarding progress">
+        <div class="h-1.5 rounded-full bg-primary"></div>
+        <div class="h-1.5 rounded-full bg-primary"></div>
+        <div class="h-1.5 rounded-full bg-border"></div>
+        <div class="h-1.5 rounded-full bg-border"></div>
+        <div class="h-1.5 rounded-full bg-border"></div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin py-gutter-lg pb-28 flex flex-col gap-gutter-md">
+
+      <div>
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Your Baseline &amp; Targets</h1>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted mt-1">
+          Stored privately on your device. You can refine any target after your first 14-day review.
+        </p>
+      </div>
+
+      <!-- Baseline Measurements Card -->
+      <section class="rounded-md border border-border bg-surface p-gutter-lg flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Baseline Measurements</h2>
+
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Age</span>
+            <input type="number" value="29" class="rounded border border-border bg-background px-3 py-2 text-on-surface font-body text-body-md tabular-nums focus:border-primary focus:ring-primary">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Height (cm)</span>
+            <input type="number" value="175" class="rounded border border-border bg-background px-3 py-2 text-on-surface font-body text-body-md tabular-nums focus:border-primary focus:ring-primary">
+          </label>
+        </div>
+
+        <!-- Sex Segmented Toggle -->
+        <div class="flex flex-col gap-1">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Sex (for BMR reference)</span>
+          <div role="radiogroup" aria-label="Sex" class="grid grid-cols-3 rounded bg-surface-subtle p-1 gap-1">
+            <button type="button" aria-checked="true" role="radio" class="rounded-sm bg-surface py-2 text-on-surface font-label text-label-md border border-border">Male</button>
+            <button type="button" aria-checked="false" role="radio" class="rounded-sm py-2 text-on-surface-subtle font-label text-label-md hover:text-on-surface">Female</button>
+            <button type="button" aria-checked="false" role="radio" class="rounded-sm py-2 text-on-surface-subtle font-label text-label-md hover:text-on-surface">Other</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Starting Weight (kg)</span>
+            <input type="number" step="0.1" value="70.0" class="rounded border border-border bg-background px-3 py-2 text-on-surface font-body text-body-md tabular-nums focus:border-primary focus:ring-primary">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Waist (cm, optional)</span>
+            <input type="number" step="0.1" value="88.0" class="rounded border border-border bg-background px-3 py-2 text-on-surface font-body text-body-md tabular-nums focus:border-primary focus:ring-primary">
+          </label>
+        </div>
+      </section>
+
+      <!-- Daily Targets Card -->
+      <section class="rounded-md border border-border bg-surface p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Initial Daily Targets</h2>
+          <span data-design-text-token="label-sm" class="rounded-full bg-primary-tint px-2.5 py-0.5 text-on-primary-tint font-label text-label-sm">Editable anytime</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Calorie Target (kcal)</span>
+            <input type="number" value="950" class="rounded border border-status-warning bg-status-warning-bg px-3 py-2 text-on-surface font-body text-body-md tabular-nums focus:border-status-warning focus:ring-status-warning">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Protein Target (g)</span>
+            <input type="number" value="115" class="rounded border border-border bg-background px-3 py-2 text-on-surface font-body text-body-md tabular-nums focus:border-primary focus:ring-primary">
+          </label>
+        </div>
+
+        <!-- Calm Inline Validation Guidance (Non-alarmist) -->
+        <div class="rounded-sm bg-status-warning-bg px-3 py-2 flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md text-on-status-warning-bg shrink-0 mt-0.5" aria-hidden="true">info</span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-status-warning-bg tabular-nums">
+            Calorie target below 1,200 kcal can impair recovery and protein retention. Consider ~1,650–1,850 kcal.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Daily Step Target</span>
+            <input type="number" value="8000" class="rounded border border-border bg-background px-3 py-2 text-on-surface font-body text-body-md tabular-nums focus:border-primary focus:ring-primary">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Sleep Target (h)</span>
+            <input type="number" step="0.5" value="7.5" class="rounded border border-border bg-background px-3 py-2 text-on-surface font-body text-body-md tabular-nums focus:border-primary focus:ring-primary">
+          </label>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Fixed Bottom Action Bar -->
+    <footer class="fixed bottom-0 left-0 right-0 z-30 border-t border-border bg-surface px-page-margin py-3">
+      <div class="max-w-md mx-auto grid grid-cols-3 gap-gutter-sm">
+        <button type="button" class="col-span-1 rounded border border-border bg-surface py-3 text-on-surface font-label text-label-lg hover:bg-surface-subtle">
+          <span data-design-text-token="label-lg">Back</span>
+        </button>
+        <button type="button" class="col-span-2 rounded bg-primary py-3 text-on-primary font-label text-label-lg hover:opacity-95">
+          <span data-design-text-token="label-lg">Continue</span>
+        </button>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>

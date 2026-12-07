@@ -1,0 +1,309 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Today — LeanLog</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#475569',
+        'on-surface-muted': '#64748B',
+        'border': '#E2E8F0',
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-tint': '#F0FDFA',
+        'on-primary-tint': '#0F766E',
+        'status-success': '#16A34A',
+        'status-success-bg': '#F0FDF4',
+        'on-status-success-bg': '#15803D',
+        'status-warning': '#D97706',
+        'status-warning-bg': '#FFFBEB',
+        'on-status-warning-bg': '#B45309',
+        'status-recovery': '#EA580C',
+        'status-recovery-bg': '#FFF7ED',
+        'on-status-recovery-bg': '#C2410C',
+        'status-neutral': '#64748B',
+        'status-neutral-bg': '#F1F5F9',
+        'on-status-neutral-bg': '#475569',
+        'info-bg': '#EFF6FF',
+        'on-info-bg': '#1D4ED8',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-sm': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col bg-background" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top App Bar -->
+    <header class="sticky top-0 z-20 bg-background border-b border-border px-page-margin py-3 flex items-center justify-between">
+      <div class="flex items-center gap-gutter-md">
+        <span data-design-text-token="title-sm" class="font-title text-title-sm tracking-wider uppercase text-primary font-bold">LEANLOG</span>
+        <span class="text-border" aria-hidden="true">|</span>
+        <button type="button" class="inline-flex items-center gap-1 text-on-surface font-title text-title-md tabular-nums">
+          <span data-design-text-token="title-md">Today, Sep 6</span>
+          <span class="material-symbols-outlined text-title-md text-on-surface-muted" aria-hidden="true">expand_more</span>
+        </button>
+      </div>
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Settings" class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-surface text-on-surface-muted transition-colors duration-state-change hover:bg-surface-subtle hover:text-on-surface">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">settings</span>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin py-gutter-lg pb-24 flex flex-col gap-gutter-md">
+
+      <!-- Optional Slim Dismissible Banner -->
+      <div id="update-banner" class="rounded-md bg-info-bg px-gutter-md py-2.5 flex items-center justify-between gap-gutter-sm border border-border">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md text-on-info-bg" aria-hidden="true">system_update</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-info-bg font-medium">App update ready • Tap to restart</span>
+        </div>
+        <button type="button" aria-label="Dismiss update banner" onclick="document.getElementById(&#39;update-banner&#39;).classList.add(&#39;hidden&#39;)" class="inline-flex h-6 w-6 items-center justify-center rounded-full text-on-info-bg hover:bg-surface">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <!-- Top Hero Row: Calories & Protein Rings -->
+      <section aria-label="Daily nutrition summary" class="grid grid-cols-2 gap-gutter-md items-stretch">
+        <!-- Calories Card -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="h-full rounded-md border border-border bg-surface p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Calories</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted tabular-nums">90%</span>
+          </div>
+          <div class="flex items-center justify-center py-1">
+            <div class="relative h-24 w-24 flex items-center justify-center">
+              <svg class="h-24 w-24 -rotate-90" viewBox="0 0 96 96" aria-hidden="true">
+                <circle cx="48" cy="48" r="40" fill="none" stroke="currentColor" stroke-width="8" class="text-surface-subtle"></circle>
+                <circle cx="48" cy="48" r="40" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-dasharray="251.3" stroke-dashoffset="25.1" class="text-primary"></circle>
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">1,620</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">/ 1,800 kcal</span>
+              </div>
+            </div>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-center tabular-nums">180 remaining</p>
+        </article>
+
+        <!-- Protein Card -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="h-full rounded-md border border-border bg-surface p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Protein</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted tabular-nums">94%</span>
+          </div>
+          <div class="flex items-center justify-center py-1">
+            <div class="relative h-24 w-24 flex items-center justify-center">
+              <svg class="h-24 w-24 -rotate-90" viewBox="0 0 96 96" aria-hidden="true">
+                <circle cx="48" cy="48" r="40" fill="none" stroke="currentColor" stroke-width="8" class="text-surface-subtle"></circle>
+                <circle cx="48" cy="48" r="40" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-dasharray="251.3" stroke-dashoffset="15.3" class="text-primary"></circle>
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">108</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">/ 115 g</span>
+              </div>
+            </div>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-center tabular-nums">7 g remaining</p>
+        </article>
+      </section>
+
+      <!-- Daily Metrics Row (3 compact cards) -->
+      <section aria-label="Daily activity and recovery" class="grid grid-cols-3 gap-gutter-sm items-stretch">
+        <!-- Steps -->
+        <article class="h-full rounded-md border border-border bg-surface p-gutter-md flex flex-col justify-between gap-gutter-sm">
+          <div class="flex items-center gap-1 text-on-surface-muted">
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">directions_walk</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Steps</span>
+          </div>
+          <div>
+            <p data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface tabular-nums">7,240</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">/ 8,000</p>
+          </div>
+          <div class="h-1.5 w-full rounded-full bg-surface-subtle overflow-hidden">
+            <div class="h-full rounded-full bg-primary w-11/12"></div>
+          </div>
+        </article>
+
+        <!-- Sleep -->
+        <article class="h-full rounded-md border border-border bg-surface p-gutter-md flex flex-col justify-between gap-gutter-sm">
+          <div class="flex items-center gap-1 text-on-surface-muted">
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">bedtime</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Sleep</span>
+          </div>
+          <div>
+            <p data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface tabular-nums">7h 20m</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">Target: 8h</p>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">7d avg: 7h 12m</p>
+        </article>
+
+        <!-- Today's Workout -->
+        <article class="h-full rounded-md border border-border bg-surface p-gutter-md flex flex-col justify-between gap-gutter-sm">
+          <div class="flex items-center gap-1 text-on-surface-muted">
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">fitness_center</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Workout</span>
+          </div>
+          <p data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Push</p>
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1 self-start rounded-full bg-status-success-bg px-2.5 py-1 text-on-status-success-bg font-label text-label-sm">
+            <span class="material-symbols-outlined text-label-sm" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="label-sm">Completed</span>
+          </span>
+        </article>
+      </section>
+
+      <!-- Quick-Log Pill Row -->
+      <section aria-label="Quick log" class="grid grid-cols-3 gap-gutter-sm">
+        <button data-component-id="button-pill" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center rounded-full border border-border bg-surface px-3 py-2 text-on-surface font-label text-label-md transition-colors duration-state-change hover:bg-surface-subtle">
+          <span data-design-text-token="label-md">+ Weight</span>
+        </button>
+        <button data-component-id="button-pill" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center rounded-full border border-border bg-surface px-3 py-2 text-on-surface font-label text-label-md transition-colors duration-state-change hover:bg-surface-subtle">
+          <span data-design-text-token="label-md">+ Steps</span>
+        </button>
+        <button data-component-id="button-pill" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center rounded-full border border-border bg-surface px-3 py-2 text-on-surface font-label text-label-md transition-colors duration-state-change hover:bg-surface-subtle">
+          <span data-design-text-token="label-md">+ Sleep</span>
+        </button>
+      </section>
+
+      <!-- Highlight Card — NEXT ACTION -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-md border border-border bg-surface p-gutter-lg flex flex-col gap-gutter-sm">
+        <header class="flex items-center justify-between">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-primary">NEXT ACTION</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Practical heuristic</span>
+        </header>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">
+          You need ~7 g protein today. ~180 kcal available.
+        </p>
+        <footer class="pt-1">
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center rounded border border-border bg-surface px-3.5 py-2 text-on-surface font-label text-label-md transition-colors duration-state-change hover:bg-surface-subtle">
+            <span data-design-text-token="label-md">View protein options</span>
+          </button>
+        </footer>
+      </article>
+
+      <!-- Protein Gap Options Card -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="rounded-md border border-border bg-surface p-gutter-lg flex flex-col gap-gutter-md">
+        <header>
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Top Personal Protein Options</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted mt-0.5">Ranked by protein per 100 kcal</p>
+        </header>
+        <ul class="divide-y divide-border">
+          <li class="py-2.5 first:pt-0 last:pb-0 flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface font-medium">Soy chunks</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums text-right">25g protein / 170 kcal (14.7g / 100 kcal)</span>
+          </li>
+          <li class="py-2.5 first:pt-0 last:pb-0 flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface font-medium">Hung curd</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums text-right">20g protein / 150 kcal (13.3g / 100 kcal)</span>
+          </li>
+          <li class="py-2.5 first:pt-0 last:pb-0 flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface font-medium">Tofu</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums text-right">18g protein / 150 kcal (12.0g / 100 kcal)</span>
+          </li>
+        </ul>
+      </article>
+
+      <!-- Bottom Status Card -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="rounded-md border border-border bg-surface p-gutter-lg flex items-center justify-between gap-gutter-sm">
+        <div class="flex flex-col gap-0.5">
+          <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface tabular-nums">Plan Adherence: 5 / 6 targets</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Calculated from today&#39;s logged inputs</span>
+        </div>
+        <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center rounded-full bg-status-success-bg px-2.5 py-1 text-on-status-success-bg font-label text-label-sm shrink-0">
+          <span data-design-text-token="label-sm">ON TRACK</span>
+        </span>
+      </article>
+
+    </main>
+
+    <!-- Fixed 5-Tab Bottom Navigation Bar -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 z-30 border-t border-border bg-surface">
+      <div class="max-w-md mx-auto grid grid-cols-5">
+        <a href="../today/Today.html" aria-current="page" class="flex flex-col items-center justify-center gap-1 py-2.5 text-primary font-label text-label-sm">
+          <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">today</span>
+          <span data-design-text-token="label-sm">Today</span>
+        </a>
+        <a href="../food/Food.html" class="flex flex-col items-center justify-center gap-1 py-2.5 text-on-surface-muted hover:text-on-surface font-label text-label-sm">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">restaurant</span>
+          <span data-design-text-token="label-sm">Food</span>
+        </a>
+        <a href="../train/Train.html" class="flex flex-col items-center justify-center gap-1 py-2.5 text-on-surface-muted hover:text-on-surface font-label text-label-sm">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">fitness_center</span>
+          <span data-design-text-token="label-sm">Train</span>
+        </a>
+        <a href="../progress/Progress.html" class="flex flex-col items-center justify-center gap-1 py-2.5 text-on-surface-muted hover:text-on-surface font-label text-label-sm">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">monitoring</span>
+          <span data-design-text-token="label-sm">Progress</span>
+        </a>
+        <a href="../plan/Plan.html" class="flex flex-col items-center justify-center gap-1 py-2.5 text-on-surface-muted hover:text-on-surface font-label text-label-sm">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">assignment</span>
+          <span data-design-text-token="label-sm">Plan</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+
+</body></html>

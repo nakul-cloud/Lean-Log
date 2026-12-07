@@ -1,0 +1,212 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Saved Food — LeanLog</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#475569',
+        'on-surface-muted': '#64748B',
+        'border': '#E2E8F0',
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-tint': '#F0FDFA',
+        'on-primary-tint': '#0F766E',
+        'status-success': '#16A34A',
+        'status-success-bg': '#F0FDF4',
+        'on-status-success-bg': '#15803D',
+        'status-warning': '#D97706',
+        'status-warning-bg': '#FFFBEB',
+        'on-status-warning-bg': '#B45309',
+        'status-recovery': '#EA580C',
+        'status-recovery-bg': '#FFF7ED',
+        'on-status-recovery-bg': '#C2410C',
+        'status-neutral': '#64748B',
+        'status-neutral-bg': '#F1F5F9',
+        'on-status-neutral-bg': '#475569',
+        'info-bg': '#EFF6FF',
+        'on-info-bg': '#1D4ED8',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-sm': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col bg-background" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-20 bg-background border-b border-border px-page-margin py-3 flex items-center justify-between">
+      <div class="flex items-center gap-gutter-sm">
+        <button type="button" aria-label="Back" class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-border bg-surface text-on-surface hover:bg-surface-subtle">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_back</span>
+        </button>
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Create Saved Food</h1>
+      </div>
+      <button type="button" aria-label="Toggle favorite" class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-border bg-surface text-primary hover:bg-surface-subtle">
+        <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+      </button>
+    </header>
+
+    <!-- Main Form -->
+    <main class="flex-1 px-page-margin py-gutter-lg pb-24 flex flex-col gap-gutter-md">
+
+      <!-- Identity Section -->
+      <section class="rounded-md border border-border bg-surface p-gutter-lg flex flex-col gap-gutter-md">
+        <label class="flex flex-col gap-1">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Food Name</span>
+          <input type="text" value="Soy Chunks (Nutrela)" class="rounded border border-border bg-background px-3 py-2 text-on-surface font-body text-body-md focus:border-primary focus:ring-primary">
+        </label>
+
+        <label class="flex flex-col gap-1">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Brand (optional)</span>
+          <input type="text" placeholder="e.g., Nutrela" class="rounded border border-border bg-background px-3 py-2 text-on-surface font-body text-body-md placeholder:text-on-surface-muted focus:border-primary focus:ring-primary">
+        </label>
+
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Base Quantity</span>
+            <input type="number" value="100" class="rounded border border-border bg-background px-3 py-2 text-on-surface font-body text-body-md tabular-nums focus:border-primary focus:ring-primary">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Serving Unit</span>
+            <select class="rounded border border-border bg-background px-3 py-2 text-on-surface font-body text-body-md focus:border-primary focus:ring-primary">
+              <option selected>g dry</option>
+              <option>g cooked</option>
+              <option>ml</option>
+              <option>serving</option>
+              <option>piece</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <!-- Nutrition Section -->
+      <section class="rounded-md border border-border bg-surface p-gutter-lg flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Nutrition per Base Serving</h2>
+
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Calories (kcal)</span>
+            <input type="number" value="345" class="rounded border border-border bg-background px-3 py-2 text-on-surface font-body text-body-md tabular-nums focus:border-primary focus:ring-primary">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Protein (g)</span>
+            <input type="number" step="0.1" value="52.0" class="rounded border border-border bg-background px-3 py-2 text-on-surface font-body text-body-md tabular-nums focus:border-primary focus:ring-primary">
+          </label>
+        </div>
+
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <label class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Carbs (g, opt)</span>
+            <input type="number" step="0.1" value="33.0" class="rounded border border-border bg-background px-2.5 py-2 text-on-surface font-body text-body-md tabular-nums focus:border-primary focus:ring-primary">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Fat (g, opt)</span>
+            <input type="number" step="0.1" value="0.5" class="rounded border border-border bg-background px-2.5 py-2 text-on-surface font-body text-body-md tabular-nums focus:border-primary focus:ring-primary">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Fiber (g, opt)</span>
+            <input type="number" step="0.1" value="13.0" class="rounded border border-border bg-background px-2.5 py-2 text-on-surface font-body text-body-md tabular-nums focus:border-primary focus:ring-primary">
+          </label>
+        </div>
+      </section>
+
+      <!-- Source & Preferences -->
+      <section class="rounded-md border border-border bg-surface p-gutter-lg flex flex-col gap-gutter-md">
+        <label class="flex flex-col gap-1">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Data Source</span>
+          <select class="rounded border border-border bg-background px-3 py-2 text-on-surface font-body text-body-md focus:border-primary focus:ring-primary">
+            <option selected>Package label</option>
+            <option>Personal recipe</option>
+            <option>Verified reference</option>
+            <option>Manual estimate</option>
+          </select>
+        </label>
+
+        <div class="flex items-center justify-between pt-1">
+          <div>
+            <p data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Pin as Favorite</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Shows at top of quick-add and protein gap options</p>
+          </div>
+          <button type="button" role="switch" aria-checked="true" aria-label="Pin as Favorite" class="relative inline-flex h-6 w-11 shrink-0 rounded-full bg-primary p-0.5 transition-colors">
+            <span class="inline-block h-5 w-5 translate-x-5 rounded-full bg-surface"></span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Fixed Save CTA -->
+    <footer class="fixed bottom-0 left-0 right-0 z-30 border-t border-border bg-surface px-page-margin py-3">
+      <div class="max-w-md mx-auto">
+        <button type="button" class="w-full rounded bg-primary py-3 text-on-primary font-label text-label-lg hover:opacity-95">
+          <span data-design-text-token="label-lg">Save Food</span>
+        </button>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>

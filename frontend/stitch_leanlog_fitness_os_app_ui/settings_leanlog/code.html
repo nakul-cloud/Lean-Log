@@ -1,0 +1,212 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — LeanLog</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#475569',
+        'on-surface-muted': '#64748B',
+        'border': '#E2E8F0',
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-tint': '#F0FDFA',
+        'on-primary-tint': '#0F766E',
+        'status-success': '#16A34A',
+        'status-success-bg': '#F0FDF4',
+        'on-status-success-bg': '#15803D',
+        'status-warning': '#D97706',
+        'status-warning-bg': '#FFFBEB',
+        'on-status-warning-bg': '#B45309',
+        'status-recovery': '#EA580C',
+        'status-recovery-bg': '#FFF7ED',
+        'on-status-recovery-bg': '#C2410C',
+        'status-neutral': '#64748B',
+        'status-neutral-bg': '#F1F5F9',
+        'on-status-neutral-bg': '#475569',
+        'info-bg': '#EFF6FF',
+        'on-info-bg': '#1D4ED8',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-sm': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col bg-background" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-20 bg-background border-b border-border px-page-margin py-3 flex items-center gap-gutter-sm">
+      <button type="button" aria-label="Back" class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-border bg-surface text-on-surface hover:bg-surface-subtle">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_back</span>
+      </button>
+      <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Settings</h1>
+    </header>
+
+    <!-- Grouped Settings List -->
+    <main class="flex-1 px-page-margin py-gutter-lg pb-12 flex flex-col gap-gutter-lg">
+
+      <!-- Group 1: Profile & Targets -->
+      <section class="flex flex-col gap-gutter-xs">
+        <h2 data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-on-surface-muted px-1">Profile &amp; Targets</h2>
+        <div class="rounded-md border border-border bg-surface divide-y divide-border overflow-hidden">
+          <button type="button" class="w-full px-gutter-lg py-3 flex items-center justify-between text-left hover:bg-surface-subtle">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Name &amp; Height</span>
+            <span class="flex items-center gap-1 text-on-surface-muted font-body text-body-sm tabular-nums">
+              <span>175 cm</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+            </span>
+          </button>
+          <button type="button" class="w-full px-gutter-lg py-3 flex items-center justify-between text-left hover:bg-surface-subtle">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Daily Targets</span>
+            <span class="flex items-center gap-1 text-on-surface-muted font-body text-body-sm tabular-nums">
+              <span>1,800 kcal • 115g P</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Group 2: Personal Databases -->
+      <section class="flex flex-col gap-gutter-xs">
+        <h2 data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-on-surface-muted px-1">Personal Databases</h2>
+        <div class="rounded-md border border-border bg-surface divide-y divide-border overflow-hidden">
+          <button type="button" class="w-full px-gutter-lg py-3 flex items-center justify-between text-left hover:bg-surface-subtle">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Manage Saved Foods</span>
+            <span class="material-symbols-outlined text-title-md text-on-surface-muted" aria-hidden="true">chevron_right</span>
+          </button>
+          <button type="button" class="w-full px-gutter-lg py-3 flex items-center justify-between text-left hover:bg-surface-subtle">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Manage Meal Templates</span>
+            <span class="material-symbols-outlined text-title-md text-on-surface-muted" aria-hidden="true">chevron_right</span>
+          </button>
+          <button type="button" class="w-full px-gutter-lg py-3 flex items-center justify-between text-left hover:bg-surface-subtle">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Exercise Library</span>
+            <span class="material-symbols-outlined text-title-md text-on-surface-muted" aria-hidden="true">chevron_right</span>
+          </button>
+          <button type="button" class="w-full px-gutter-lg py-3 flex items-center justify-between text-left hover:bg-surface-subtle">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Training Split</span>
+            <span class="material-symbols-outlined text-title-md text-on-surface-muted" aria-hidden="true">chevron_right</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Group 3: Local Backup -->
+      <section class="flex flex-col gap-gutter-xs">
+        <h2 data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-on-surface-muted px-1">Local Backup</h2>
+        <div class="rounded-md border border-border bg-surface divide-y divide-border overflow-hidden">
+          <button type="button" class="w-full px-gutter-lg py-3 flex items-center justify-between text-left hover:bg-surface-subtle">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Export JSON Backup</span>
+            <span class="material-symbols-outlined text-title-md text-on-surface-muted" aria-hidden="true">download</span>
+          </button>
+          <button type="button" class="w-full px-gutter-lg py-3 flex items-center justify-between text-left hover:bg-surface-subtle">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Import JSON Backup</span>
+            <span class="material-symbols-outlined text-title-md text-on-surface-muted" aria-hidden="true">upload</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Group 4: Cloud Sync — Optional -->
+      <section class="flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between px-1">
+          <h2 data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-on-surface-muted">Cloud Sync — Optional</h2>
+        </div>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted px-1 mb-1">
+          Optional; app works 100% offline.
+        </p>
+        <div class="rounded-md border border-border bg-surface divide-y divide-border overflow-hidden">
+          <button type="button" class="w-full px-gutter-lg py-3 flex items-center justify-between text-left hover:bg-surface-subtle">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-primary font-medium">Sign In / Register</span>
+            <span class="material-symbols-outlined text-title-md text-on-surface-muted" aria-hidden="true">chevron_right</span>
+          </button>
+          <button type="button" class="w-full px-gutter-lg py-3 flex items-center justify-between text-left hover:bg-surface-subtle">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Upload Backup</span>
+            <span class="material-symbols-outlined text-title-md text-on-surface-muted" aria-hidden="true">cloud_upload</span>
+          </button>
+          <button type="button" class="w-full px-gutter-lg py-3 flex items-center justify-between text-left hover:bg-surface-subtle">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Restore Backup</span>
+            <span class="material-symbols-outlined text-title-md text-on-surface-muted" aria-hidden="true">cloud_download</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Group 5: App Updates & About -->
+      <section class="flex flex-col gap-gutter-xs">
+        <h2 data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-on-surface-muted px-1">App Updates &amp; About</h2>
+        <div class="rounded-md border border-border bg-surface divide-y divide-border overflow-hidden">
+          <div class="px-gutter-lg py-3 flex items-center justify-between">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Current Version</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">v1.4.2 (Offline-first)</span>
+          </div>
+          <button type="button" class="w-full px-gutter-lg py-3 flex items-center justify-between text-left hover:bg-surface-subtle">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-primary font-medium">Check for OTA Update</span>
+            <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">system_update</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+
+</body></html>

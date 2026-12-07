@@ -1,0 +1,238 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Active Workout (Push Day) — LeanLog</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#475569',
+        'on-surface-muted': '#64748B',
+        'border': '#E2E8F0',
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-tint': '#F0FDFA',
+        'on-primary-tint': '#0F766E',
+        'status-success': '#16A34A',
+        'status-success-bg': '#F0FDF4',
+        'on-status-success-bg': '#15803D',
+        'status-warning': '#D97706',
+        'status-warning-bg': '#FFFBEB',
+        'on-status-warning-bg': '#B45309',
+        'status-recovery': '#EA580C',
+        'status-recovery-bg': '#FFF7ED',
+        'on-status-recovery-bg': '#C2410C',
+        'status-neutral': '#64748B',
+        'status-neutral-bg': '#F1F5F9',
+        'on-status-neutral-bg': '#475569',
+        'info-bg': '#EFF6FF',
+        'on-info-bg': '#1D4ED8',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-sm': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col bg-background" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Workout Bar -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-border px-page-margin py-3 flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <button type="button" aria-label="Minimize workout" class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-border bg-background text-on-surface-muted">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">expand_more</span>
+        </button>
+        <div>
+          <h1 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Push Day</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">34:18 elapsed</p>
+        </div>
+      </div>
+      <button type="button" class="rounded bg-primary px-4 py-2 text-on-primary font-label text-label-md hover:opacity-95">
+        <span data-design-text-token="label-md">Finish</span>
+      </button>
+    </header>
+
+    <!-- Main Workout Content -->
+    <main class="flex-1 px-page-margin py-gutter-lg pb-24 flex flex-col gap-gutter-md">
+
+      <!-- Exercise Card 1: Bench Press — Chest -->
+      <article class="rounded-md border border-border bg-surface p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-start justify-between gap-gutter-sm">
+          <div>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Bench Press — Chest</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Target: 3 sets × 8–12 reps</p>
+          </div>
+          <button type="button" class="rounded-full border border-border bg-background px-2.5 py-1 text-on-surface-muted font-label text-label-sm hover:bg-surface-subtle shrink-0">
+            Form / Pain Note
+          </button>
+        </header>
+
+        <!-- Previous Session Banner -->
+        <div class="rounded-sm bg-surface-subtle px-3 py-2 flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-subtle tabular-nums">Previous: 60 kg × 8, 8, 7</span>
+          <span class="rounded-full bg-status-success-bg px-2 py-0.5 text-on-status-success-bg font-label text-label-sm tabular-nums shrink-0">+2 total reps</span>
+        </div>
+
+        <!-- Set Table -->
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="grid grid-cols-12 gap-1.5 px-1 text-on-surface-muted font-label text-label-sm">
+            <span class="col-span-1">Set</span>
+            <span class="col-span-3 text-center">Weight</span>
+            <span class="col-span-2 text-center">Reps</span>
+            <span class="col-span-5 text-center">RIR</span>
+            <span class="col-span-1 text-right">Done</span>
+          </div>
+
+          <!-- Set 1 -->
+          <div class="grid grid-cols-12 items-center gap-1.5 rounded-sm bg-status-success-bg px-1.5 py-2">
+            <span class="col-span-1 font-title text-title-sm text-on-surface tabular-nums pl-1">1</span>
+            <div class="col-span-3">
+              <input type="number" value="60" aria-label="Set 1 weight kg" class="w-full rounded border border-border bg-surface px-1.5 py-1 text-center font-body text-body-sm text-on-surface tabular-nums">
+            </div>
+            <div class="col-span-2">
+              <input type="number" value="9" aria-label="Set 1 reps" class="w-full rounded border border-border bg-surface px-1 py-1 text-center font-body text-body-sm text-on-surface tabular-nums">
+            </div>
+            <div class="col-span-5 grid grid-cols-5 gap-0.5">
+              <button type="button" class="rounded-sm bg-surface border border-border py-1 font-label text-label-sm text-on-surface-muted">0</button>
+              <button type="button" class="rounded-sm bg-surface border border-border py-1 font-label text-label-sm text-on-surface-muted">1</button>
+              <button type="button" class="rounded-sm bg-primary py-1 font-label text-label-sm text-on-primary">2</button>
+              <button type="button" class="rounded-sm bg-surface border border-border py-1 font-label text-label-sm text-on-surface-muted">3</button>
+              <button type="button" class="rounded-sm bg-surface border border-border py-1 font-label text-label-sm text-on-surface-muted">3+</button>
+            </div>
+            <div class="col-span-1 flex justify-end">
+              <span class="material-symbols-outlined text-title-md text-status-success" style="font-variation-settings: &#39;FILL&#39; 1;" aria-label="Completed">check_circle</span>
+            </div>
+          </div>
+
+          <!-- Set 2 -->
+          <div class="grid grid-cols-12 items-center gap-1.5 rounded-sm bg-status-success-bg px-1.5 py-2">
+            <span class="col-span-1 font-title text-title-sm text-on-surface tabular-nums pl-1">2</span>
+            <div class="col-span-3">
+              <input type="number" value="60" aria-label="Set 2 weight kg" class="w-full rounded border border-border bg-surface px-1.5 py-1 text-center font-body text-body-sm text-on-surface tabular-nums">
+            </div>
+            <div class="col-span-2">
+              <input type="number" value="8" aria-label="Set 2 reps" class="w-full rounded border border-border bg-surface px-1 py-1 text-center font-body text-body-sm text-on-surface tabular-nums">
+            </div>
+            <div class="col-span-5 grid grid-cols-5 gap-0.5">
+              <button type="button" class="rounded-sm bg-surface border border-border py-1 font-label text-label-sm text-on-surface-muted">0</button>
+              <button type="button" class="rounded-sm bg-primary py-1 font-label text-label-sm text-on-primary">1</button>
+              <button type="button" class="rounded-sm bg-surface border border-border py-1 font-label text-label-sm text-on-surface-muted">2</button>
+              <button type="button" class="rounded-sm bg-surface border border-border py-1 font-label text-label-sm text-on-surface-muted">3</button>
+              <button type="button" class="rounded-sm bg-surface border border-border py-1 font-label text-label-sm text-on-surface-muted">3+</button>
+            </div>
+            <div class="col-span-1 flex justify-end">
+              <span class="material-symbols-outlined text-title-md text-status-success" style="font-variation-settings: &#39;FILL&#39; 1;" aria-label="Completed">check_circle</span>
+            </div>
+          </div>
+
+          <!-- Set 3 -->
+          <div class="grid grid-cols-12 items-center gap-1.5 rounded-sm bg-status-success-bg px-1.5 py-2">
+            <span class="col-span-1 font-title text-title-sm text-on-surface tabular-nums pl-1">3</span>
+            <div class="col-span-3">
+              <input type="number" value="60" aria-label="Set 3 weight kg" class="w-full rounded border border-border bg-surface px-1.5 py-1 text-center font-body text-body-sm text-on-surface tabular-nums">
+            </div>
+            <div class="col-span-2">
+              <input type="number" value="8" aria-label="Set 3 reps" class="w-full rounded border border-border bg-surface px-1 py-1 text-center font-body text-body-sm text-on-surface tabular-nums">
+            </div>
+            <div class="col-span-5 grid grid-cols-5 gap-0.5">
+              <button type="button" class="rounded-sm bg-surface border border-border py-1 font-label text-label-sm text-on-surface-muted">0</button>
+              <button type="button" class="rounded-sm bg-primary py-1 font-label text-label-sm text-on-primary">1</button>
+              <button type="button" class="rounded-sm bg-surface border border-border py-1 font-label text-label-sm text-on-surface-muted">2</button>
+              <button type="button" class="rounded-sm bg-surface border border-border py-1 font-label text-label-sm text-on-surface-muted">3</button>
+              <button type="button" class="rounded-sm bg-surface border border-border py-1 font-label text-label-sm text-on-surface-muted">3+</button>
+            </div>
+            <div class="col-span-1 flex justify-end">
+              <span class="material-symbols-outlined text-title-md text-status-success" style="font-variation-settings: &#39;FILL&#39; 1;" aria-label="Completed">check_circle</span>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="w-full rounded border border-border bg-background py-2 text-primary font-label text-label-md hover:bg-surface-subtle">
+          <span data-design-text-token="label-md">+ Add Set</span>
+        </button>
+
+        <!-- Progressive Overload Suggestion Banner -->
+        <div class="rounded-md bg-primary-tint border border-border p-gutter-md flex flex-col gap-1">
+          <p data-design-text-token="title-sm" class="font-title text-title-sm text-on-primary-tint tabular-nums">
+            Next session: Keep 60 kg. Aim for 9, 9, 8+ reps.
+          </p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-subtle tabular-nums">
+            Double progression (8–12 reps): Hit upper rep target on all sets at RIR ≤ 2 before adding +2.5 kg.
+          </p>
+        </div>
+      </article>
+
+    </main>
+
+    <!-- Bottom Add Exercise Bar -->
+    <footer class="fixed bottom-0 left-0 right-0 z-30 border-t border-border bg-surface px-page-margin py-3">
+      <div class="max-w-md mx-auto">
+        <button type="button" class="w-full rounded border border-border bg-surface py-3 text-on-surface font-label text-label-lg hover:bg-surface-subtle">
+          <span data-design-text-token="label-lg">+ Add Exercise</span>
+        </button>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>

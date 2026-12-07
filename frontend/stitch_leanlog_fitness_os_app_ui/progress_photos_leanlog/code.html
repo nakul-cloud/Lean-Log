@@ -1,0 +1,223 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Progress Photos — LeanLog</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#475569',
+        'on-surface-muted': '#64748B',
+        'border': '#E2E8F0',
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-tint': '#F0FDFA',
+        'on-primary-tint': '#0F766E',
+        'status-success': '#16A34A',
+        'status-success-bg': '#F0FDF4',
+        'on-status-success-bg': '#15803D',
+        'status-warning': '#D97706',
+        'status-warning-bg': '#FFFBEB',
+        'on-status-warning-bg': '#B45309',
+        'status-recovery': '#EA580C',
+        'status-recovery-bg': '#FFF7ED',
+        'on-status-recovery-bg': '#C2410C',
+        'status-neutral': '#64748B',
+        'status-neutral-bg': '#F1F5F9',
+        'on-status-neutral-bg': '#475569',
+        'info-bg': '#EFF6FF',
+        'on-info-bg': '#1D4ED8',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-sm': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col bg-background" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-20 bg-background border-b border-border px-page-margin py-3 flex items-center justify-between">
+      <div class="flex items-center gap-gutter-sm">
+        <button type="button" aria-label="Back" class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-border bg-surface text-on-surface hover:bg-surface-subtle">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_back</span>
+        </button>
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Progress Photos</h1>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin py-gutter-lg pb-24 flex flex-col gap-gutter-md">
+
+      <!-- Top Privacy Banner -->
+      <div class="rounded-md bg-primary-tint border border-border px-gutter-md py-2.5 flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-title-md text-on-primary-tint shrink-0" aria-hidden="true">lock</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary-tint font-medium">Stored privately on your device. Never uploaded.</span>
+      </div>
+
+      <!-- Filter Pills + Compare Toggle -->
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div role="tablist" aria-label="Pose filter" class="inline-flex items-center rounded bg-surface-subtle p-1 gap-0.5">
+          <button role="tab" aria-selected="true" type="button" class="rounded-sm bg-surface px-2.5 py-1 text-on-surface font-label text-label-sm border border-border">All</button>
+          <button role="tab" aria-selected="false" type="button" class="rounded-sm px-2.5 py-1 text-on-surface-subtle font-label text-label-sm">Front</button>
+          <button role="tab" aria-selected="false" type="button" class="rounded-sm px-2.5 py-1 text-on-surface-subtle font-label text-label-sm">Side</button>
+          <button role="tab" aria-selected="false" type="button" class="rounded-sm px-2.5 py-1 text-on-surface-subtle font-label text-label-sm">Back</button>
+        </div>
+        <button type="button" class="rounded border border-primary bg-primary-tint px-2.5 py-1.5 text-on-primary-tint font-label text-label-sm shrink-0">
+          Compare Two Dates
+        </button>
+      </div>
+
+      <!-- Side-by-Side Comparison State -->
+      <section class="rounded-md border border-border bg-surface p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Side-by-Side Compare (Front)</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-status-success-bg tabular-nums">-1.5 cm waist</span>
+        </header>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <figure class="flex flex-col gap-1.5">
+            <div class="aspect-[3/4] rounded bg-surface-subtle border border-border flex flex-col items-center justify-center p-4">
+              <svg viewBox="0 0 80 120" class="w-16 h-24 text-on-surface-muted" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="40" cy="20" r="10"></circle>
+                <path d="M22 42 C22 35, 58 35, 58 42 L54 78 L50 112 L42 112 L40 82 L38 112 L30 112 L26 78 Z"></path>
+              </svg>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle mt-1">Front • Aug 23</span>
+            </div>
+            <figcaption data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums text-center">
+              Aug 23 • 70.0 kg • 88.0 cm
+            </figcaption>
+          </figure>
+
+          <figure class="flex flex-col gap-1.5">
+            <div class="aspect-[3/4] rounded bg-surface-subtle border border-primary flex flex-col items-center justify-center p-4">
+              <svg viewBox="0 0 80 120" class="w-16 h-24 text-primary" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="40" cy="20" r="10"></circle>
+                <path d="M24 42 C24 35, 56 35, 56 42 L52 78 L49 112 L42 112 L40 82 L38 112 L31 112 L28 78 Z"></path>
+              </svg>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-tint mt-1">Front • Sep 6</span>
+            </div>
+            <figcaption data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface tabular-nums text-center font-medium">
+              Sep 6 • 69.2 kg • 86.5 cm
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Date-Grouped Photo Grid: Sep 6 -->
+      <section class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface tabular-nums">Sep 6</h3>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">69.2 kg • 86.5 cm</span>
+        </div>
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <div class="aspect-[3/4] rounded bg-surface border border-border flex flex-col items-center justify-center p-2">
+            <span class="material-symbols-outlined text-headline-md text-on-surface-muted" aria-hidden="true">accessibility_new</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted mt-1">Front</span>
+          </div>
+          <div class="aspect-[3/4] rounded bg-surface border border-border flex flex-col items-center justify-center p-2">
+            <span class="material-symbols-outlined text-headline-md text-on-surface-muted" aria-hidden="true">directions_walk</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted mt-1">Side</span>
+          </div>
+          <div class="aspect-[3/4] rounded bg-surface border border-border flex flex-col items-center justify-center p-2">
+            <span class="material-symbols-outlined text-headline-md text-on-surface-muted" aria-hidden="true">person</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted mt-1">Back</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Date-Grouped Photo Grid: Aug 23 -->
+      <section class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface tabular-nums">Aug 23</h3>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">70.0 kg • 88.0 cm</span>
+        </div>
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <div class="aspect-[3/4] rounded bg-surface border border-border flex flex-col items-center justify-center p-2">
+            <span class="material-symbols-outlined text-headline-md text-on-surface-muted" aria-hidden="true">accessibility_new</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted mt-1">Front</span>
+          </div>
+          <div class="aspect-[3/4] rounded bg-surface border border-border flex flex-col items-center justify-center p-2">
+            <span class="material-symbols-outlined text-headline-md text-on-surface-muted" aria-hidden="true">directions_walk</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted mt-1">Side</span>
+          </div>
+          <div class="aspect-[3/4] rounded bg-surface border border-border flex flex-col items-center justify-center p-2">
+            <span class="material-symbols-outlined text-headline-md text-on-surface-muted" aria-hidden="true">person</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted mt-1">Back</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Floating + Add Photo Button -->
+    <div class="fixed bottom-5 right-5 z-30">
+      <button type="button" class="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-3 text-on-primary font-label text-label-md border border-primary hover:opacity-95">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_a_photo</span>
+        <span data-design-text-token="label-md">+ Add Photo</span>
+      </button>
+    </div>
+
+  </div>
+
+
+</body></html>

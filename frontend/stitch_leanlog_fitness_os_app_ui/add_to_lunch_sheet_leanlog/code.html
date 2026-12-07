@@ -1,0 +1,224 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add to Lunch (Sheet) — LeanLog</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#475569',
+        'on-surface-muted': '#64748B',
+        'border': '#E2E8F0',
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-tint': '#F0FDFA',
+        'on-primary-tint': '#0F766E',
+        'status-success': '#16A34A',
+        'status-success-bg': '#F0FDF4',
+        'on-status-success-bg': '#15803D',
+        'status-warning': '#D97706',
+        'status-warning-bg': '#FFFBEB',
+        'on-status-warning-bg': '#B45309',
+        'status-recovery': '#EA580C',
+        'status-recovery-bg': '#FFF7ED',
+        'on-status-recovery-bg': '#C2410C',
+        'status-neutral': '#64748B',
+        'status-neutral-bg': '#F1F5F9',
+        'on-status-neutral-bg': '#475569',
+        'info-bg': '#EFF6FF',
+        'on-info-bg': '#1D4ED8',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-sm': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto relative flex flex-col bg-background" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Dimmed Underlying Food Screen Context -->
+    <div class="px-page-margin py-3.5 flex items-center justify-between border-b border-border" aria-hidden="true">
+      <div class="h-4 w-28 rounded-full bg-surface-subtle"></div>
+      <div class="h-4 w-20 rounded-full bg-surface-subtle"></div>
+    </div>
+    <div class="px-page-margin py-gutter-lg flex flex-col gap-gutter-md" aria-hidden="true">
+      <div class="rounded-md border border-border bg-surface p-gutter-lg flex flex-col gap-gutter-sm">
+        <div class="h-3.5 w-44 rounded-full bg-surface-subtle"></div>
+        <div class="h-2 w-full rounded-full bg-surface-subtle"></div>
+      </div>
+    </div>
+
+    <!-- Scrim Overlay -->
+    <div class="fixed inset-0 z-20 bg-on-background bg-opacity-40 max-w-md mx-auto"></div>
+
+    <!-- Bottom Sheet -->
+    <section role="dialog" aria-modal="true" aria-labelledby="sheet-title" class="fixed bottom-0 left-0 right-0 z-30 max-w-md mx-auto rounded-t-lg border-t border-border bg-surface flex flex-col max-h-[795px]" data-stitch-vh="max-h-[795px]===max-h-[90vh]">
+      <!-- Drag Handle -->
+      <div class="flex justify-center pt-2.5 pb-1">
+        <div class="h-1 w-10 rounded-full bg-border"></div>
+      </div>
+
+      <!-- Sheet Header -->
+      <header class="px-page-margin py-2.5 flex items-center justify-between border-b border-border">
+        <h1 id="sheet-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Add to Lunch</h1>
+        <button type="button" aria-label="Close sheet" class="inline-flex h-8 w-8 items-center justify-center rounded-full text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <!-- Search & Filter Tabs -->
+      <div class="px-page-margin pt-gutter-md pb-gutter-sm flex flex-col gap-gutter-sm">
+        <div class="relative flex items-center">
+          <span class="material-symbols-outlined text-title-md text-on-surface-muted absolute left-3" aria-hidden="true">search</span>
+          <input type="search" placeholder="Search saved foods..." class="w-full rounded border border-border bg-background pl-9 pr-3 py-2 text-on-surface font-body text-body-md placeholder:text-on-surface-muted focus:border-primary focus:ring-primary">
+        </div>
+
+        <div role="tablist" aria-label="Food source filter" class="grid grid-cols-4 rounded bg-surface-subtle p-1 gap-1">
+          <button role="tab" aria-selected="true" type="button" class="rounded-sm bg-surface py-1.5 text-on-surface font-label text-label-md border border-border">Saved</button>
+          <button role="tab" aria-selected="false" type="button" class="rounded-sm py-1.5 text-on-surface-subtle font-label text-label-md hover:text-on-surface">Recent</button>
+          <button role="tab" aria-selected="false" type="button" class="rounded-sm py-1.5 text-on-surface-subtle font-label text-label-md hover:text-on-surface">Meals</button>
+          <button role="tab" aria-selected="false" type="button" class="rounded-sm py-1.5 text-on-surface-subtle font-label text-label-md hover:text-on-surface">Custom</button>
+        </div>
+      </div>
+
+      <!-- Saved Foods List + Selected Item Drawer -->
+      <div class="flex-1 overflow-y-auto px-page-margin pb-4 flex flex-col gap-gutter-sm">
+
+        <!-- Selected Item with Inline Drawer -->
+        <article class="rounded-md border border-primary bg-primary-tint p-gutter-md flex flex-col gap-gutter-md">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div class="flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-headline-md text-primary mt-0.5" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <div>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Soy chunks</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-subtle tabular-nums">340 kcal • 50g P per 100g dry</p>
+              </div>
+            </div>
+            <span class="rounded-full bg-surface px-2.5 py-0.5 border border-border text-on-surface-muted font-label text-label-sm shrink-0">Package label</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <label class="flex flex-col gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle">Quantity</span>
+              <input type="number" value="50" class="rounded border border-border bg-surface px-3 py-2 text-on-surface font-body text-body-md tabular-nums focus:border-primary focus:ring-primary">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle">Unit</span>
+              <select class="rounded border border-border bg-surface px-3 py-2 text-on-surface font-body text-body-md focus:border-primary focus:ring-primary">
+                <option selected>g dry</option>
+                <option>g cooked</option>
+                <option>serving</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="flex items-center justify-between rounded bg-surface px-3 py-2 border border-border">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Calculated</span>
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-primary tabular-nums">170 kcal • 25g protein</span>
+          </div>
+
+          <button type="button" class="w-full rounded bg-primary py-3 text-on-primary font-label text-label-lg hover:opacity-95">
+            <span data-design-text-token="label-lg">Log Food</span>
+          </button>
+        </article>
+
+        <!-- Other Saved Foods Rows -->
+        <button type="button" class="w-full rounded-md border border-border bg-surface p-gutter-md flex items-center justify-between gap-gutter-sm text-left hover:bg-surface-subtle">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-headline-md text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+            <div>
+              <p data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Hung curd</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">150 kcal • 20g P (100g)</p>
+            </div>
+          </div>
+          <span class="rounded-full bg-surface-subtle px-2.5 py-0.5 text-on-surface-subtle font-label text-label-sm shrink-0">Personal recipe</span>
+        </button>
+
+        <button type="button" class="w-full rounded-md border border-border bg-surface p-gutter-md flex items-center justify-between gap-gutter-sm text-left hover:bg-surface-subtle">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-headline-md text-on-surface-muted" aria-hidden="true">star</span>
+            <div>
+              <p data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Firm Tofu</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">150 kcal • 18g P (100g)</p>
+            </div>
+          </div>
+          <span class="rounded-full bg-surface-subtle px-2.5 py-0.5 text-on-surface-subtle font-label text-label-sm shrink-0">Package label</span>
+        </button>
+
+        <button type="button" class="w-full rounded-md border border-border bg-surface p-gutter-md flex items-center justify-between gap-gutter-sm text-left hover:bg-surface-subtle">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-headline-md text-on-surface-muted" aria-hidden="true">star</span>
+            <div>
+              <p data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Phulka (Homemade)</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">105 kcal • 3.5g P (1 pc)</p>
+            </div>
+          </div>
+          <span class="rounded-full bg-surface-subtle px-2.5 py-0.5 text-on-surface-subtle font-label text-label-sm shrink-0">Personal recipe</span>
+        </button>
+
+      </div>
+    </section>
+
+  </div>
+
+
+</body></html>

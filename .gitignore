@@ -1,0 +1,146 @@
+# ==============================================================================
+# LeanLog Monorepo — Root .gitignore
+# Covers Frontend (Expo / React Native / Android) & Backend (Node.js / TypeScript)
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. Dependencies & Package Managers
+# ------------------------------------------------------------------------------
+node_modules/
+.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# ------------------------------------------------------------------------------
+# 2. Environment Variables, Secrets & Signing Keys
+# ------------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+!frontend/.env.example
+!backend/.env.example
+
+# App signing, certificates & cloud credentials
+*.pem
+*.key
+*.crt
+*.cer
+*.p8
+*.p12
+*.jks
+*.keystore
+*.mobileprovision
+credentials.json
+eas-credentials/
+google-services.json
+GoogleService-Info.plist
+serviceAccountKey.json
+
+# ------------------------------------------------------------------------------
+# 3. Expo, EAS & Metro Bundler
+# ------------------------------------------------------------------------------
+.expo/
+.expo-shared/
+dist/
+web-build/
+expo-env.d.ts
+.metro-health-check*
+*.hbc
+
+# ------------------------------------------------------------------------------
+# 4. Generated Native Builds (Android / iOS)
+# ------------------------------------------------------------------------------
+frontend/android/
+frontend/ios/
+android/
+ios/
+*.apk
+*.aab
+*.ipa
+*.orig.*
+.kotlin/
+.gradle/
+.cxx/
+local.properties
+
+# ------------------------------------------------------------------------------
+# 5. TypeScript, Build Outputs & Caches
+# ------------------------------------------------------------------------------
+build/
+out/
+*.tsbuildinfo
+.cache/
+.eslintcache
+.prettiercache
+
+# ------------------------------------------------------------------------------
+# 6. Testing & Coverage
+# ------------------------------------------------------------------------------
+coverage/
+.nyc_output/
+junit.xml
+
+# ------------------------------------------------------------------------------
+# 7. Local Databases, Uploads & Personal Health Backups
+# ------------------------------------------------------------------------------
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+backend/uploads/
+backend/backups/
+leanlog-backup-*.json
+*.leanlog.json
+
+# ------------------------------------------------------------------------------
+# 8. Logs & Temporary Files
+# ------------------------------------------------------------------------------
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+tmp/
+temp/
+*.tmp
+*.bak
+
+# ------------------------------------------------------------------------------
+# 9. IDE, Editors & OS Artifacts
+# ------------------------------------------------------------------------------
+# VS Code
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# JetBrains / Android Studio
+.idea/
+*.iml
+
+# Vim / Emacs
+*.swp
+*.swo
+*~
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Linux
+*~
+.directory
